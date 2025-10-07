@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Student Portfolio</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+       .profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    overflow: hidden;
+    border: 5px solid #667eea;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* keeps your face centered and not stretched */
+    border-radius: 50%;
+    display: block;
+}
+
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .title {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: #667eea;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .education-item {
+            border-left: 4px solid #667eea;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+        }
+
+        .degree-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .institution {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .duration {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: width 1s ease;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .skill-category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.5rem 1rem;
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .achievement-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            padding: 3rem 2rem;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 2rem 1rem;
+            }
+            
+            .profile-image {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .title {
+                font-size: 1.1rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+<div class="header">
+    <div class="profile-image">
+        <img src="my.jpg" alt="Profile Picture">
+    </div>
+    <h1 class="name">Kavya Hegde</h1>
+    <p class="title">MCA Student | Aspiring Python, ML Developer</p>
+    <div class="contact-info">
+        <a href="mailto:kavyabhegde859@gmail.com" class="contact-item">
+            📧 kavyabhegde859@gmail.com
+        </a>
+        <a href="tel:+91 8867141568" class="contact-item">
+            📱 Contact Me
+        </a>
+        <a href="https://www.linkedin.com/in/kavya-hegde-7634aa2a0" target="_blank" rel="noopener noreferrer" class="contact-item">
+            💼 LinkedIn
+        </a>
+        <span class="contact-item">
+            📍 Bangalore, India
+        </span>
+    </div>
+</div>
+
+
+        <!-- About Section -->
+        <div class="section">
+            <h2 class="section-title">🎯 About Me</h2>
+            <p class="about-text">
+                Passionate MCA student with a strong foundation in computer applications and software development. Currently pursuing my Master's degree with a focus on modern technologies and innovative solutions. I enjoy solving complex problems through code and am always eager to learn new technologies and contribute to meaningful projects.
+            </p>
+        </div>
+
+        <!-- Education Section -->
+        <div class="section">
+            <h2 class="section-title">🎓 Education</h2>
+            <div class="education-item">
+                <div class="degree-title">Master of Computer Applications (MCA)</div>
+                <div class="institution">Acharya Institute Of Technology</div>
+                <div class="duration">2024-2026</div>
+                <div class="description">
+                    Currently pursuing MCA with specialization in AI/ML. Coursework includes Machiene Learning, Python Development, Generative AI, and Web Technologies.
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%">75% Complete</div>
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="degree-title">Bachelor of Science in Computer Science (BSc(cs))</div>
+                <div class="institution">JSS Shri Manjunatheshwara College Dharwad. </div>
+                <div class="duration">2020 - 2023</div>
+                <div class="description">
+                    Completed BSc(cs) with distinction. Strong foundation in programming fundamentals, data structures, and computer science principles. CGPA: 8.5/10
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="degree-title">Higher Secondary (12th)</div>
+                <div class="institution">Chetana Pre University College Siddapur</div>
+                <div class="duration">2018 - 2020</div>
+                <div class="description">
+                    Science stream with Mathematics and Computer Science. Percentage: 93%
+                </div>
+            </div>
+        </div>
+
+        <!-- Internship Experience Section -->
+        <div class="section">
+            <h2 class="section-title">💼 Internship Experience</h2>
+            <div class="education-item">
+                <div class="degree-title">Educational Instructor </div>
+                <div class="institution">Adore India Organization</div>
+                <div class="duration">Aug 2024- Jan 2024 (6 months)</div>
+                <div class="description">
+                    Volunteered as an educational instructor, fostering learning and personal growth through engaging sessions with children
+ and communities.
+ Strengthened leadership, patience, and time management by motivating students toward positive actions and guiding them
+ to become responsible future citizens.
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="degree-title">PHP  Development Intern</div>
+                <div class="institution">Webschedio India Pvt Ltd</div>
+                <div class="duration">Feb 2024 - May 2024 (4 months)</div>
+                <div class="description">
+                     Acquired hands-on experience with software tools and technologies, enhancing technical expertise and problem-solving
+ skills.
+ Collaborated with cross-functional teams to analyze challenges and design practical, innovative solutions that improved
+ project outcomes
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section">
+            <h2 class="section-title">💻 Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-category-title">🔧 Programming Languages</div>
+                    <div class="skill-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">C</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">🌐 Web Technologies</div>
+                    <div class="skill-list">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">React.js</span>
+                        <!-- <span class="skill-tag">Node.js</span> -->
+                        <span class="skill-tag">Bootstrap</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">🗄️ Databases</div>
+                    <div class="skill-list">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">SQLite</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">🛠️ Tools & Frameworks</div>
+                    <div class="skill-list">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Eclipse</span>
+                        <span class="skill-tag">Pycharm</span>
+                        <span class="skill-tag">Anaconda</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="section">
+            <h2 class="section-title">🚀 Academic Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-title">Child vaccination system using php</div>
+                    <div class="project-description">
+                        Child Vaccination System (PHP, HTML, CSS, JS) : Developed a web-based platform for parents to book child vaccination
+ schedules.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/kavyagamani/Child-vaccination" target="_blank" rel="noopener noreferrer" class="project-link">
+                            🔗 GitHub
+                        </a>
+                        <!-- <a href="https://your-demo-link.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                            🚀 Live Demo
+                        </a> -->
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-title">Bird Sanctuary Bookin in Django</div>
+                    <div class="project-description">
+                        Bird Sanctuary Booking (Python Django) : Built a web application to manage ticket bookings for visitors, streamlining
+ operations
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">python</span>
+                        <span class="tech-tag">Javascript</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/kavyagamani/BirdSanctuary" target="_blank" rel="noopener noreferrer" class="project-link">
+                            🔗 GitHub
+                        </a>
+                        <!-- <a href="https://your-ecommerce-demo.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                            🚀 Live Demo
+                        </a> -->
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-title">Food delivery app</div>
+                    <div class="project-description">
+                        A productivity application for managing tasks and projects with features like drag-and-drop, deadlines, and team collaboration. Built using modern web technologies.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Nodejs</span>
+                        <span class="tech-tag">Mysql</span>
+                        <span class="tech-tag">Html/Css</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/kavyagamani/food-del" target="_blank" rel="noopener noreferrer" class="project-link">
+                            🔗 GitHub
+                        </a>
+                        <!-- <a href="https://your-task-app-demo.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                            🚀 Live Demo
+                        </a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="section">
+            <h2 class="section-title">🏆 Achievements & Activities</h2>
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <div class="achievement-icon">🥇</div>
+                    <div class="achievement-title">Academic Excellence</div>
+                    <div class="achievement-desc">Maintained 8.5+ CGPA throughout academic career</div>
+                </div>
+                <!-- <div class="achievement-item">
+                    <div class="achievement-icon">💻</div>
+                    <div class="achievement-title">Coding Competitions</div>
+                    <div class="achievement-desc">Participated in multiple hackathons and coding contests</div>
+                </div> -->
+                <div class="achievement-item">
+                    <div class="achievement-icon">📚</div>
+                    <div class="achievement-title">Continuous Learning</div>
+                    <div class="achievement-desc">udemy courses for  web development</div>
+                </div>
+                <!-- <div class="achievement-item">
+                    <div class="achievement-icon">🤝</div>
+                    <div class="achievement-title">Team Leadership</div>
+                    <div class="achievement-desc">Led multiple group projects and technical presentations</div>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2 class="cta-title">Let's Connect!</h2>
+            <p class="cta-text">
+                I'm actively seeking internship opportunities and would love to discuss how I can contribute to your team. Let's build something amazing together!
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:kavyabhegde859@gmail.com" class="btn btn-primary">Get In Touch</a>
+                <a href="https://github.com/kavyagamani" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub</a>
+                <button onclick="downloadResume()" class="btn btn-primary">📄 Download Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate progress bars on scroll
+        function animateProgress() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.style.width;
+                        entry.target.style.width = '0%';
+                        setTimeout(() => {
+                            entry.target.style.width = width;
+                        }, 100);
+                    }
+                });
+            });
+
+            progressBars.forEach(bar => observer.observe(bar));
+        }
+
+        // Resume download function
+        function downloadResume() {
+            const resumeContent = `
+KAVYA HEGDE
+ Bangalore, India  •  +91 8867141568   •  kavyabhegde859@gmail.com
+ LinkedIn: linkedin.com/in/kavya-hegde-7634aa2a0| GitHub: github.com/kavyagamani
+ SUMMARY
+ Motivated professional with internship experience in software development, delivering efficient solutions to real-world problems.
+ Adaptable and collaborative, with strong problem-solving skills and a proven ability to contribute innovative ideas. Eager to
+ leverage technical expertise to support impactful software projects.
+ WORK EXPERIENCE
+ Intern – Adore India Organization
+ Kolkata (Remote, Part-time) |Aug 2024 - Jan 2025
+ Volunteered as an educational instructor, fostering learning and personal growth through engaging sessions with children
+ and communities.
+ Strengthened leadership, patience, and time management by motivating students toward positive actions and guiding them
+ to become responsible future citizens.
+ Intern – Webschedio India Pvt Ltd
+ Shimoga, India (Full-time) |Feb 2024 - May 2024
+ Acquired hands-on experience with software tools and technologies, enhancing technical expertise and problem-solving
+ skills.
+ Collaborated with cross-functional teams to analyze challenges and design practical, innovative solutions that improved
+ project outcomes.
+ SKILLS
+ Full Stack Development: HTML, CSS, JavaScript, Bootstrap, Git.Github.
+ Backend Languages: C, C++, PHP, Python
+ Databases: DBMS, MySQL, PostgreSQL
+ Productivity Tools: Microsoft Office Suite
+ EDUCATION
+ Master Of Computer Applications
+ Acharya Institute Of Technology, Bangalore.| Dec 2024 - May 2026
+ CGPA - 8.8
+ Bachelor Of Science In Computer Science
+ JSS Shri Manjunatheshwara UG and PG Studies Dharwad.| Aug 2020 - Sep 2023
+ CGPA - 9.45(III rank holder for the Karnataka University Dharwad.)
+ PROJECTS
+ Child Vaccination System (PHP, HTML, CSS, JS) : Developed a web-based platform for parents to book child vaccination
+ schedules.
+ Bird Sanctuary Booking (Python Django) : Built a web application to manage ticket bookings for visitors, streamlining
+ operations.
+ 
+OBJECTIVE
+Seeking internship opportunities to apply my technical skills and contribute to innovative projects while gaining practical industry experience.
+            `;
+
+            const blob = new Blob([resumeContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'MCA_Student_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            alert('Resume downloaded successfully! Please customize it with your actual information.');
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            animateProgress();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98adcc2485791712',t:'MTc1OTg0NDI5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
